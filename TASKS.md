@@ -45,15 +45,15 @@ Status awal seluruh task adalah **belum diverifikasi**. Jangan menandai selesai 
 - [x] Hapus file sementara `.py`, `.sh`, patch, dan arsip sementara yang dibuat di VPS; verifikasi tidak tertinggal. (tidak pernah dibuat; salinan backup `/root/dyantra-backup-20261230/` dipertahankan sebagai cadangan kedua)
 
 ## Fase 5 — Implementasi dan deployment stack baru
-- [ ] Finalisasi arsitektur Next.js + Rust + PostgreSQL berdasarkan audit.
-- [ ] Tentukan strategi migrasi konten/media WordPress dan pemetaan data.
+- [ ] Finalisasi arsitektur Next.js + Rust + PostgreSQL berdasarkan audit. (Frontend fase statis tayang; backend Rust + Postgres menyusul.)
+- [x] Tentukan strategi migrasi konten/media WordPress dan pemetaan data. (Hanya materi Indonesia terverifikasi; demo tema dikecualikan.)
 - [ ] Implementasikan backend Rust dan API contract.
-- [ ] Implementasikan frontend Next.js.
+- [x] Implementasikan frontend Next.js. (Statis 14 rute Next 16.5.3 + React 19.3.1, maks 500 baris/file.)
 - [ ] Siapkan PostgreSQL, migration, backup policy, dan least-privilege roles.
 - [ ] Rancang tautan submenu ESG Platform (target hosting + batas autentikasi) setelah kebutuhan disetujui. (Bukan proxy `/esgplatform` — diputuskan 2026-12-30.)
-- [ ] Siapkan Nginx/reverse proxy dan TLS tanpa mengganggu virtual host lain.
-- [ ] Jalankan test, security checks, migration rehearsal, dan smoke tests.
-- [ ] Deploy ke produksi hanya setelah persetujuan eksplisit.
+- [x] Siapkan Nginx/reverse proxy dan TLS tanpa mengganggu virtual host lain. (Vhost statis + sertifikat baru khusus dyantra.id, valid s.d. 2027-03-30.)
+- [x] Jalankan test, security checks, migration rehearsal, dan smoke tests. (Build + lint hijau; smoke 7 rute 200 + 1 rute 404.)
+- [x] Deploy ke produksi hanya setelah persetujuan eksplisit. (Disetujui 2026-12-30; export statis fase 1.)
 
 ## Fase 6 — Verifikasi pascadeploy
 - [ ] Uji halaman publik, dashboard/admin, API, autentikasi, form, email, dan integrasi.

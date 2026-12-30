@@ -70,8 +70,17 @@ di VPS pada tahap ini.
   `api.esgupdate.id`, `cms.esgupdate.id`) — dilarang disentuh.
 - Keputusan ESG 2026-12-30: ESG Platform masuk sebagai tautan submenu
   (mis. menu Produk), bukan reverse proxy `/esgplatform`.
-  `https://dyantra.id/` saat ini 403 (docroot kosong pasca-pembersihan,
-  di belakang Cloudflare) — normal dan menunggu deploy stack baru.
+- **Go-live fase 1 (2026-12-30, atas persetujuan eksplisit):**
+  `https://dyantra.id/` tayang 200 — export statis Next.js 16
+  (14 rute) di `/var/www/dyantra` (1,2M), vhost
+  `try_files $uri $uri.html $uri/ =404` (salinan vhost lama di
+  `/root/dyantra.id.pre-static-20261230/`).
+  Sertifikat lama kedaluwarsa karena membundel domain mati
+  (`afiandp.com` NXDOMAIN, tanpa DNS); diganti sertifikat baru khusus
+  `dyantra.id` + `www.dyantra.id`, valid s.d. 2027-03-30.
+  Vhost `afiandp.com` memakai file cert yang sama tetapi domainnya
+  tak terjangkau DNS — di luar lingkup Dyantra, tak disentuh.
+  Smoke test: 7 rute 200, 1 rute tak dikenal 404.
 - `README.md` dan `DEPLOYMENT.md` diperbarui dengan path terverifikasi.
 
 ## 6. Fase 1–2 selesai: backup + verifikasi (2026-12-30)
