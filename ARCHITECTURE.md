@@ -80,10 +80,14 @@ Do not create all candidate tables simply because they appear in this list. Data
 
 ## 4. ESG Platform integration
 
-Source location: `C:\docker\esg-platform`  
-Desired public route: `https://dyantra.id/esgplatform`
+Source location: `C:\docker\esg-platform`
 
-Before choosing the integration pattern, inspect:
+> Keputusan pemilik proyek 2026-12-30: ESG Platform masuk sebagai
+> **tautan submenu** (mis. di bawah menu Produk), bukan reverse proxy
+> di bawah path `/esgplatform`. Opsi reverse-proxy di bawah ini
+> dipertahankan hanya sebagai arsip yang tidak dipilih.
+
+Before choosing the deployment target for the submenu link, inspect:
 
 - Framework and runtime
 - Existing routes and base-path assumptions
@@ -97,11 +101,21 @@ Before choosing the integration pattern, inspect:
 
 Evaluate these options:
 
-1. **Reverse proxy under `/esgplatform`:** suitable when ESG remains a separately built application and supports path-prefix deployment.
-2. **Next.js route integration:** suitable only when the ESG interface can be safely integrated as a compatible frontend module.
-3. **Backend/API integration:** suitable when ESG remains an independent application with a defined API boundary.
+1. **Submenu link (dipilih):** ESG berjalan sebagai aplikasi mandiri
+   (domain/subdomain atau path sendiri di luar document root Dyantra),
+   dijangkau lewat entri submenu navigasi situs utama. Tanpa URL
+   rewriting, tanpa duplikasi logika autentikasi di situs utama.
+2. ~~Reverse proxy under `/esgplatform`~~ — tidak dipilih: Next.js
+   ESG tanpa `basePath` dan keterbatasan uji prefix (temuan audit).
+3. **Next.js route integration:** hanya bila antarmuka ESG dapat
+   diintegrasikan aman sebagai modul frontend yang kompatibel.
+4. **Backend/API integration:** bila ESG tetap aplikasi independen
+   dengan API boundary yang jelas (mis. untuk SSO atau data bersama).
 
-Do not select a pattern until feasibility is demonstrated. Avoid brittle URL rewriting and duplicated authentication logic.
+Target hosting tautan submenu (subdomain vs path terpisah) dan model
+autentikasi lintas aplikasi diputuskan setelah kebutuhan bisnis
+disetujui. Hindari URL rewriting yang rapuh dan duplikasi logika
+autentikasi.
 
 ## 5. Database topology
 
@@ -156,7 +170,7 @@ A production design should define:
 |---|---|---|
 | ADR-001 | Rust web framework | Audit/evaluation required |
 | ADR-002 | Frontend/backend repository layout | Audit/evaluation required |
-| ADR-003 | ESG path routing method | Feasibility test required |
+| ADR-003 | ESG path routing method | Diputuskan 2026-12-30: tautan submenu, bukan `/esgplatform` proxy |
 | ADR-004 | PostgreSQL database/schema boundary | Database audit required |
 | ADR-005 | Authentication and session architecture | Requirements/audit required |
 | ADR-006 | Background job mechanism | Requirements/audit required |

@@ -65,9 +65,13 @@ di VPS pada tahap ini.
   consulting.verity-wbs.com, esgupdate, html, irentaljogja,
   irentaljogja.id, letsencrypt, pump, quant-trading, sniper-docs,
   velotechna, veritywbs (+ 1 file sql backup proyek lain).
-  Catatan: `/var/www/esgupdate` (admin-app, backend-api, backend-rust,
-  frontend-app/next) tampak seperti proyek terpisah — kepemilikan
-  dan hubungannya dengan Dyantra belum dikonfirmasi.
+  Catatan: `/var/www/esgupdate` **dikonfirmasi pemilik proyek
+  2026-12-30 sebagai proyek lain** (web berita: `esgupdate.id`,
+  `api.esgupdate.id`, `cms.esgupdate.id`) — dilarang disentuh.
+- Keputusan ESG 2026-12-30: ESG Platform masuk sebagai tautan submenu
+  (mis. menu Produk), bukan reverse proxy `/esgplatform`.
+  `https://dyantra.id/` saat ini 403 (docroot kosong pasca-pembersihan,
+  di belakang Cloudflare) — normal dan menunggu deploy stack baru.
 - `README.md` dan `DEPLOYMENT.md` diperbarui dengan path terverifikasi.
 
 ## 6. Fase 1–2 selesai: backup + verifikasi (2026-12-30)

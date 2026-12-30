@@ -50,7 +50,7 @@ Status awal seluruh task adalah **belum diverifikasi**. Jangan menandai selesai 
 - [ ] Implementasikan backend Rust dan API contract.
 - [ ] Implementasikan frontend Next.js.
 - [ ] Siapkan PostgreSQL, migration, backup policy, dan least-privilege roles.
-- [ ] Rancang integrasi ESG Platform pada `/esgplatform` setelah uji kompatibilitas.
+- [ ] Rancang tautan submenu ESG Platform (target hosting + batas autentikasi) setelah kebutuhan disetujui. (Bukan proxy `/esgplatform` — diputuskan 2026-12-30.)
 - [ ] Siapkan Nginx/reverse proxy dan TLS tanpa mengganggu virtual host lain.
 - [ ] Jalankan test, security checks, migration rehearsal, dan smoke tests.
 - [ ] Deploy ke produksi hanya setelah persetujuan eksplisit.

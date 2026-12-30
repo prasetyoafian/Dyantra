@@ -90,15 +90,17 @@ Do not build a full CRM or project-management suite until workflows and ownershi
 
 ### 5.5 ESG Platform
 
-Desired route: `/esgplatform`.
+Keputusan 2026-12-30: ESG Platform dijangkau lewat **entri submenu**
+situs utama (mis. di bawah menu Produk), bukan route `/esgplatform`.
 
 Requirements:
 - Preserve existing ESG functionality where viable.
-- Establish a reliable route and authentication boundary.
+- Establish a reliable link target and authentication boundary.
 - Define API and data ownership.
 - Avoid duplicate user identities where SSO is approved and feasible.
 - Keep migrations and releases controlled.
-- Verify direct navigation, refresh, assets, and callback URLs under the path prefix.
+- Verify the submenu entry, direct navigation to the ESG target,
+  and callback URLs after the hosting target is approved.
 
 ### 5.6 Administration
 
