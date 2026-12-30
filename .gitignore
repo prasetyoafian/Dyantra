@@ -1,0 +1,6 @@
+\backup/
+*.tar.gz
+*.sql*
+*.bak
+.env
+\
